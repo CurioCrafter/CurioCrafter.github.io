@@ -1,28 +1,41 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; media-src 'self'; font-src 'self'; connect-src 'self' https://job-finder.andrewrainsberger.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy · Andrew Rainsberger</title>
 <meta name="description" content="What this site records about visits, why, and how to switch it off.">
-<link rel="icon" href="favicon.svg">
-<style>
-@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(fonts/AtkinsonHyperlegible-400.woff2) format('woff2')}
-@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(fonts/AtkinsonHyperlegible-700.woff2) format('woff2')}
-@font-face{font-family:'Big Shoulders Display';font-weight:800;src:url(fonts/BigShouldersDisplay-800.woff2) format('woff2')}
-*{box-sizing:border-box}
-body{margin:0;background:#f4f7f8;color:#13222d;font:400 17px/1.6 'Atkinson Hyperlegible',Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
-h1{font:800 44px/1 'Big Shoulders Display',sans-serif;margin:24px 0 6px}
-h2{font:800 22px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:34px 0 8px}
-a{color:#b8500f}
-.updated{color:#42525e;margin:0 0 20px}
-.back{font-weight:700;text-decoration:none}
-ul{padding-left:20px}
-li{margin:0 0 6px}
-</style></head><body>
-<main>
-<a class="back" href="./">← Back to the portfolio</a>
+<link rel="canonical" href="https://curiocrafter.github.io/privacy.html">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/CurioCut.woff2?v=31" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=ink11">
+<link rel="stylesheet" href="/page.css?v=1">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the text</a>
+
+<header class="bar">
+  <a class="bar-name" href="/">Andrew Rainsberger</a>
+  <nav class="bar-links" id="nav" popover aria-label="Main">
+    <a href="/#curiomesh">Work</a>
+    <a href="/#engineering">Builds</a>
+    <a href="/#play">Play</a>
+    <a href="/#log">Experience</a>
+    <a href="/#video">Video</a>
+    <a href="/blog/">Blog</a>
+    <a href="/demos/">Demos</a>
+  </nav>
+  <div class="bar-cta">
+    <a class="bar-btn" href="https://github.com/CurioCrafter">GitHub</a>
+    <a class="bar-btn" href="/Andrew_Rainsberger_Tools_Engineer_Resume.pdf">Resume</a>
+    <a class="bar-btn bar-fill" href="mailto:andrewrainsberger@gmail.com">Email</a>
+    <button class="bar-btn" type="button" popovertarget="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main" class="doc">
 <h1>Privacy</h1>
-<p class="updated">Last updated 28 November 2026</p>
+<p class="fine">Last updated 23 December 2026</p>
 
 <p>This is the personal portfolio of Andrew Rainsberger (Joplin, Missouri, USA). It counts visits so I can see whether people find and read it, using my own small visit counter and Google Analytics. There are no ads. This page explains exactly what is recorded.</p>
 
@@ -46,7 +59,7 @@ li{margin:0 0 6px}
 </ul>
 
 <h2>Messages you send</h2>
-<p>If you use “Send me a message”, your name, email address and message are emailed to me so I can reply, and kept in my private message inbox until I delete them. The IP address the message came from is kept for 30 days to stop spam, then removed. I don’t add you to any mailing list or share your message.</p>
+<p>If you use “Send me a message”, your name, email address and message are emailed to me so I can reply, and kept in my private message inbox until I delete them. The IP address the message came from is kept for 30 days to stop spam, then removed. I don’t add you to any mailing list or share your message. When you open the message form, a Cloudflare check (Turnstile) runs to keep out bots.</p>
 
 <h2>Services this site uses</h2>
 <ul>
@@ -59,6 +72,7 @@ li{margin:0 0 6px}
 <h2>Your rights</h2>
 <p>You can ask what I hold about you, or ask me to delete it, by emailing <a href="mailto:andrewrainsberger@gmail.com">andrewrainsberger@gmail.com</a>. For messages that is easy to do. Visit counts can’t be linked to a person, so there is usually nothing to find. If you are in the EU or UK, no analytics cookies are set on your device; the legal basis for the visit counts is my legitimate interest in running and improving a personal website, you can object at any time with the opt-out above, and you can complain to your data protection authority.</p>
 <p>This site is not aimed at children under 13. If this page changes, the date at the top changes too.</p>
+<p class="links"><a href="/">Back to the portfolio</a><a href="/blog/">Blog</a><a href="/demos/">Demos</a></p>
 </main>
 <script src="/ga.js" defer></script>
 </body></html>

@@ -1,0 +1,66 @@
+/* The pages beside the home page: curiomesh.html, privacy.html, 404.html. Loaded after style.css. */
+.page main { max-width: var(--max); margin: 0 auto; padding: calc(56px + clamp(2.5rem, 7vh, 5rem)) var(--gutter) 4rem; box-sizing: content-box; }
+.page h1 { font-size: clamp(3.4rem, 15vw, 9rem); line-height: .84; }
+.page main p, .page li { color: var(--fg-2); }
+.page b, .page strong { color: var(--fg); }
+.page p, .page li { font-size: 1.125rem; line-height: 1.6; }
+.page .lede { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.45; }
+.page .links { font-size: .9375rem; }
+.page .links a { display: inline-flex; align-items: center; min-height: 44px; }
+.page .fine { font-size: .9375rem; }
+.page code { font: 600 .85em/1.4 var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+
+/* CurioMesh write-up */
+.top { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 2rem; list-style: none; margin: clamp(2.5rem, 7vh, 4.5rem) 0 0; padding: 1.25rem 0; border: solid var(--rule); border-width: 1px 0; }
+.page .facts li { font-size: .9375rem; line-height: 1.45; }
+.facts b { display: block; margin-bottom: .35rem; font: 800 clamp(1.5rem, 2.2vw, 2rem)/1 var(--display); text-transform: uppercase; }
+.part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1000px); gap: 1.5rem 2rem; padding-top: clamp(4rem, 11vh, 6rem); }
+.page .part h2 { margin: 0; padding: 0; border: 0; font-size: clamp(2.25rem, 2.6vw, 2.5rem); line-height: .95; }
+.part h3 { margin: 2.5rem 0 .6rem; font-size: 1.4rem; line-height: 1.05; }
+.part h3:first-child { margin-top: 0; }
+.part p, .part ul { max-width: 68ch; }
+.part p + p { margin-top: 1rem; }
+.part ul { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.part li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.part figure { margin: 2.5rem 0; }
+.part figure img { width: 100%; height: auto; border: 1px solid var(--frame); }
+.part figcaption { margin-top: .75rem; max-width: 68ch; font: 400 .9375rem/1.45 var(--body); color: var(--fg-3); }
+.end { padding-top: clamp(4rem, 11vh, 6rem); }
+.page .links { margin-top: 2.5rem; }
+
+/* Privacy: one column of text */
+.doc > :not(h1, .links) { max-width: 68ch; }
+.page .doc h2 { margin: 3.5rem 0 1rem; font-size: clamp(1.6rem, 2.4vw, 2.25rem); line-height: .95; }
+.doc p + p { margin-top: 1rem; }
+.page .doc .fine { margin: 1.25rem 0 2rem; }
+.doc ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+.doc li { margin-bottom: .6rem; }
+
+/* Not found */
+.page main.lost { display: grid; align-content: center; min-height: 100svh; padding-bottom: 5rem; box-sizing: border-box; }
+.lost .lede { margin-top: 1.5rem; }
+
+@media (max-width: 1100px) {
+  .part { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+}
+@media (max-width: 640px) {
+  .page p, .page li { font-size: 1.0625rem; }
+}
+
+@media print {
+  @page { margin: .6in; }
+  :root { --bg: #fff; --fg: #000; --fg-2: #222; --fg-3: #444; --rule: #bbb; --frame: #bbb; color-scheme: light; }
+  .bar, .skip, .actions, .links { display: none !important; }
+  .page main { padding: 0; }
+  .page h1 { font-size: 3.5rem; }
+  .part { display: block; padding-top: 1.5rem; }
+  .page .part h2 { margin-bottom: .6rem; }
+  .part figure { break-inside: avoid; margin: 1rem 0; }
+  .part figure img { max-width: 5in; }
+  h2, h3 { break-after: avoid; }
+}
