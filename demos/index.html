@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://www.linkedin.com https://docs.google.com https://open.spotify.com https://public.tableau.com https://app.powerbi.com; connect-src 'self' https://job-finder.andrewrainsberger.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Interactive demos · Andrew Rainsberger</title>
+<meta name="description" content="Games and tools by Andrew Rainsberger that run in your browser: a live reef aquarium, Sector War, Music Visualizer and Gridpaper.">
+<link rel="canonical" href="https://curiocrafter.github.io/demos/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Interactive demos · Andrew Rainsberger"><meta property="og:description" content="Games and tools by Andrew Rainsberger that run in your browser: a live reef aquarium, Sector War, Music Visualizer and Gridpaper."><meta property="og:url" content="https://curiocrafter.github.io/demos/"><meta property="og:image" content="https://curiocrafter.github.io/media/og-home.jpg">
+<style>
+@font-face { font-family: "Curio Cut"; font-weight: 800; font-display: swap; src: url(/fonts/CurioCut.woff2?v=31) format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 800; font-display: swap; src: url(/fonts/BigShouldersDisplay-800.woff2) format("woff2"); } /* only fetched for signs Curio Cut lacks */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url(/fonts/AtkinsonHyperlegible-400.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url(/fonts/AtkinsonHyperlegible-700.woff2) format("woff2"); }
+@font-face { font-family: "Azeret Mono"; font-weight: 600; font-display: swap; src: url(/fonts/AzeretMono-600.woff2) format("woff2"); }
+:root { --bg: #000; --fg: #fff; --fg-2: rgba(255, 255, 255, .78); --fg-3: rgba(255, 255, 255, .68); --rule: rgba(255, 255, 255, .22); --frame: rgba(255, 255, 255, .28);
+  --gutter: clamp(1rem, 4vw, 3.5rem); --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 6rem;
+  --display: "Curio Cut", "Big Shoulders Display", "Arial Narrow", sans-serif; --body: "Atkinson Hyperlegible", system-ui, sans-serif; --mono: "Azeret Mono", ui-monospace, monospace; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.125rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: #fff; color: #000; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: rgba(255, 255, 255, .55); transition: text-decoration-color .2s; } a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .95; letter-spacing: .01em; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: clamp(2.75rem, 7.5vw, 6.75rem); line-height: .88; } h2 { font-size: clamp(2rem, 4vw, 3.25rem); } h3 { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
+p { margin: 0; text-wrap: pretty; } img { max-width: 100%; height: auto; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); } .narrow { max-width: 760px; margin: 0 auto; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 50; background: #fff; color: #000; padding: .6rem 1rem; font-weight: 700; } .skip:focus { top: 1rem; }
+
+.bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 1.5rem; min-height: 56px; padding: 0 var(--gutter); background: #000; border-bottom: 1px solid var(--rule); }
+.bar a, .bar button { font: 800 1rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+.bar .bar-name { font-size: 1.35rem; letter-spacing: .02em; }
+.bar-cta { display: flex; gap: .45rem; } .bar .bar-btn { border: 1px solid #fff; border-radius: 0; padding: 0 1rem; background: none; color: #fff; cursor: pointer; transition: background .2s, color .2s; }
+.bar .bar-btn:hover, .bar .bar-fill { background: #fff; color: #000; } .bar .bar-fill:hover { background: #000; color: #fff; } .bar-fill:focus-visible, .btn-fill:focus-visible { box-shadow: 0 0 0 3px #000; }
+#nav { border: 0; color: #fff; } #nav a:not(:hover, [aria-current]) { color: var(--fg-2); } #nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+@media (min-width: 1200px) { #nav { position: static; display: flex; gap: 1.4rem; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; background: none; overflow: visible; } #nav a { font-size: 1.05rem; } .bar .menu-only { display: none; } }
+@media (max-width: 1199px) { .bar-cta { margin-left: auto; } .bar .wide-only { display: none; }
+  #nav { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 72px var(--gutter) 2rem; background: #000; overflow-y: auto; } #nav a { display: flex; min-height: 52px; font-size: 2rem; }
+  #nav .menu-close { position: absolute; top: 6px; right: var(--gutter); } }
+@media (max-width: 520px) { .bar { gap: .75rem; } .bar .bar-name { font-size: 1.05rem; white-space: normal; width: min-content; } .bar .bar-btn { padding: 0 .75rem; } }
+@media (max-width: 359px) { .bar .bar-resume { display: none; } }
+
+main { padding: var(--s5) 0 var(--s6); }
+.eyebrow, .when { font-size: .9375rem; line-height: 1.45; color: var(--fg-3); } .eyebrow { margin-bottom: var(--s2); } .eyebrow a { display: inline-block; padding: .7rem 0; }
+.lede { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.45; color: var(--fg-2); max-width: 60ch; margin-top: var(--s3); }
+.meta { font: 600 .875rem/1.6 var(--mono); color: var(--fg-3); }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: var(--s3); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.2rem; font: 700 1rem/1 var(--body); color: #fff; border: 1px solid rgba(255, 255, 255, .55); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { border-color: #fff; background: rgba(255, 255, 255, .1); } .btn-fill { background: #fff; color: #000; border-color: #fff; } .btn-fill:hover { background: #000; color: #fff; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; } .links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.group { margin-top: var(--s5); } .group > h2 { margin-bottom: var(--s3); }
+.row { position: relative; display: grid; grid-template: "head pic" auto "text pic" 1fr / minmax(0, 1fr) minmax(0, 340px); column-gap: var(--s5); padding: var(--s3) 0 var(--s4); border-top: 1px solid var(--rule); }
+.row-head { grid-area: head; } .row .when { margin-bottom: var(--s1); } .row h3 a { text-decoration: none; } .row h3 a::after { content: ""; position: absolute; inset: 0; } .row:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.row-text { grid-area: text; margin-top: var(--s2); max-width: 62ch; color: var(--fg-2); } .row-text .meta { margin-top: var(--s2); }
+.row > img { grid-area: pic; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--frame); }
+
+article h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: .92; } article > .when { margin: var(--s3) 0 var(--s4); }
+.cover img, .prose figure img { aspect-ratio: auto 16 / 9; } /* holds the space until the picture is in */
+.cover { margin: 0 0 var(--s4); } .cover img { width: 100%; border: 1px solid var(--frame); display: block; }
+.prose { color: var(--fg-2); overflow-wrap: break-word; } .prose strong, .prose a { color: #fff; }
+.prose :is(h2, h3, h4) { color: #fff; } .prose h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin: 1.5em 0 .5em; } .prose h3 { font-size: 1.75rem; margin: 1.4em 0 .4em; } .prose h4 { font-size: 1.4rem; margin: 1.3em 0 .4em; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.1em; } .prose li { margin: .3em 0; }
+.prose blockquote { margin: 1.6em 0; padding: .2em 0 .2em 1.5rem; border-left: 1px solid #fff; font-size: 1.35rem; line-height: 1.45; color: #fff; } .prose blockquote p:last-child { margin: 0; }
+.prose figure { margin: 1.8em 0; } .prose img { display: block; border: 1px solid var(--frame); margin: 1.4em 0; }
+.prose figure img { margin: 0; width: 100%; } .prose video { display: block; width: 100%; max-height: 80vh; border: 1px solid var(--frame); background: #000; } .prose figure.size-medium { max-width: 66%; margin-inline: auto; } .prose figure.size-small { max-width: 40%; margin-inline: auto; }
+.prose figcaption { font-size: .9375rem; line-height: 1.45; color: var(--fg-3); margin-top: .7rem; }
+.prose pre { border: 1px solid var(--rule); padding: 1rem; overflow-x: auto; font-size: .9375rem; color: #fff; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 1.0625rem; display: block; overflow-x: auto; } .prose th, .prose td { border-bottom: 1px solid var(--rule); padding: .6rem .8rem .6rem 0; text-align: left; } .prose th { color: #fff; }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4em 0; }
+.prose a.file { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .6rem 1rem; border: 1px solid rgba(255, 255, 255, .55); text-decoration: none; } .prose a.file:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
+.embed { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--frame); overflow: hidden; }
+.embed.tall { aspect-ratio: auto; height: 560px; } .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.demo-embed { margin: 2em 0; } .demo-band { display: grid; gap: var(--s4); } [data-demo] { min-height: 800px; } @media (max-width: 700px) { [data-demo] { min-height: 1200px; } }
+.author { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--rule); color: var(--fg-2); } .author strong { color: #fff; } .author .links { margin-top: var(--s1); }
+footer { border-top: 1px solid var(--rule); padding: var(--s2) 0; color: var(--fg-3); font-size: .9375rem; } footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 0 var(--s3); flex-wrap: wrap; }
+@media (max-width: 640px) { body { font-size: 17px; } main { padding: var(--s4) 0 var(--s5); } .embed.tall { height: 480px; }
+  .row { grid-template: "head pic" auto "text text" auto / minmax(0, 1fr) 104px; column-gap: var(--s2); } .row:not(:has(> img)) { grid-template: "head" auto "text" auto / minmax(0, 1fr); } .row > img { aspect-ratio: 1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<a class="bar-name" href="/">Andrew Rainsberger</a>
+<nav id="nav" popover aria-label="Main"><button class="bar-btn menu-only menu-close" type="button" popovertarget="nav" popovertargetaction="hide">Close</button><a href="/#curiomesh">Work</a><a href="/#engineering">Builds</a><a href="/#play">Play</a><a href="/#log">Experience</a><a href="/#video">Video</a><a href="/blog/">Blog</a><a href="/demos/" aria-current="page">Demos</a><a class="menu-only" href="https://github.com/CurioCrafter" rel="noopener">GitHub</a><a class="menu-only" href="https://linkedin.com/in/andrew-rainsberger-2b9b721b1" rel="noopener">LinkedIn</a></nav>
+<div class="bar-cta"><a class="bar-btn wide-only" href="https://github.com/CurioCrafter" rel="noopener">GitHub</a><a class="bar-btn bar-resume" href="/Andrew_Rainsberger_Tools_Engineer_Resume.pdf">Resume</a><a class="bar-btn bar-fill" href="mailto:andrewrainsberger@gmail.com">Email</a><button class="bar-btn menu-only" type="button" popovertarget="nav">Menu</button></div>
+</header>
+<main id="main"><div class="wrap"><h1>Demos</h1>
+      <p class="lede">Projects of my own that run in your browser. Built with AI coding agents.</p>
+      
+      <section class="group"><h2>Playable now</h2><article class="row">
+    <div class="row-head"><h3>Aquarium</h3></div>
+    <div class="row-text"><p>A live aquarium made from the game&#39;s own reef, wreck and creatures. Move fast to scare the fish, hold still and the curious ones come over, click to drop food. About 45 MB.</p><div class="actions"><a class="btn btn-fill" href="/play/aquarium/" target="_blank" rel="noopener" aria-label="Open it: Aquarium">Open it</a></div></div>
+    <img src="/media/wallpaper.webp" alt="Live aquarium: light rays over a reef, the dive boat&#39;s anchor line and a sunken wreck" width="1280" height="720" loading="lazy" decoding="async"></article><article class="row">
+    <div class="row-head"><h3>Sector War</h3></div>
+    <div class="row-text"><p>Real-time space strategy for up to eight players. A deterministic engine keeps everyone in sync, and 81 automated tests, bot matches and a soak runner keep it honest. The whole game is one 8 MB HTML file.</p><p class="meta">TypeScript · Node · WebSockets</p><div class="actions"><a class="btn btn-fill" href="/play/sector-war.html" target="_blank" rel="noopener" aria-label="Play it: Sector War">Play it</a></div></div>
+    <img src="/media/sector-galaxy.webp" alt="Sector War galaxy view with empire borders, hyperlanes and the empire standings panel" width="800" height="600" loading="lazy" decoding="async"></article><article class="row">
+    <div class="row-head"><h3>Music Visualizer</h3></div>
+    <div class="row-text"><p>Ten audio-reactive worlds, each one shader, at about 0.5 ms a frame at 4K. It lives in the Windows tray and also runs in the browser. Pick the tab that&#39;s playing and tick &quot;Share audio&quot;.</p><p class="meta">Rust · wgpu · WGSL · Chrome or Edge</p><div class="actions"><a class="btn btn-fill" href="https://curiocrafter.github.io/music-visualizer/app/visualizer.html?mode=display" target="_blank" rel="noopener" aria-label="Try it: Music Visualizer">Try it</a><a class="btn" href="https://github.com/CurioCrafter/music-visualizer" target="_blank" rel="noopener" aria-label="GitHub: Music Visualizer">GitHub</a></div></div>
+    <img src="/media/play-visualizer.webp" alt="Music Visualizer: an ocean-liner wreck on the sea floor, its portholes lit as a spectrum" width="960" height="540" loading="lazy" decoding="async"></article><article class="row">
+    <div class="row-head"><h3>Gridpaper</h3></div>
+    <div class="row-text"><p>Sketch a layout in 2D or block out a room in 3D, label everything, and export a picture plus a written description Claude can build from.</p><p class="meta">JavaScript · SVG · Three.js</p><div class="actions"><a class="btn btn-fill" href="https://curiocrafter.github.io/gridpaper/" target="_blank" rel="noopener" aria-label="Open it: Gridpaper">Open it</a><a class="btn" href="https://github.com/CurioCrafter/gridpaper" target="_blank" rel="noopener" aria-label="GitHub: Gridpaper">GitHub</a></div></div>
+    <img src="/media/play-gridpaper.webp" alt="Gridpaper: a living-room blockout on a grid floor with numbered labels and the bevel panel open" width="800" height="450" loading="lazy" decoding="async"></article></section></div></main>
+<footer><div class="wrap"><span>© 2026 Andrew Rainsberger</span><span class="links"><a href="/#contact">Get in touch</a><a href="https://linkedin.com/in/andrew-rainsberger-2b9b721b1" rel="noopener">LinkedIn</a><a href="/privacy.html">Privacy</a></span></div></footer>
+<script src="/blog/visit.js" defer></script>
+</body>
+</html>
