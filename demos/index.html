@@ -31,26 +31,39 @@ p { margin: 0; text-wrap: pretty; } img { max-width: 100%; height: auto; }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); } .narrow { max-width: 760px; margin: 0 auto; }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 50; background: #fff; color: #000; padding: .6rem 1rem; font-weight: 700; } .skip:focus { top: 1rem; }
 
-.bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 1.5rem; min-height: 56px; padding: 0 var(--gutter); background: #000; border-bottom: 1px solid var(--rule); }
-.bar a, .bar button { font: 800 1rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
-.bar .bar-name { font-size: 1.35rem; letter-spacing: .02em; }
-.bar-cta { display: flex; gap: .45rem; } .bar .bar-btn { border: 1px solid #fff; border-radius: 0; padding: 0 1rem; background: none; color: #fff; cursor: pointer; transition: background .2s, color .2s; }
-.bar .bar-btn:hover, .bar .bar-fill { background: #fff; color: #000; } .bar .bar-fill:hover { background: #000; color: #fff; } .bar-fill:focus-visible, .btn-fill:focus-visible { box-shadow: 0 0 0 3px #000; }
-#nav { border: 0; color: #fff; } #nav a:not(:hover, [aria-current]) { color: var(--fg-2); } #nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
-@media (min-width: 1200px) { #nav { position: static; display: flex; gap: 1.4rem; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; background: none; overflow: visible; } #nav a { font-size: 1.05rem; } .bar .menu-only { display: none; } }
-@media (max-width: 1199px) { .bar-cta { margin-left: auto; } .bar .wide-only { display: none; }
-  #nav { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 72px var(--gutter) 2rem; background: #000; overflow-y: auto; } #nav a { display: flex; min-height: 52px; font-size: 2rem; }
-  #nav .menu-close { position: absolute; top: 6px; right: var(--gutter); } }
-@media (max-width: 520px) { .bar { gap: .75rem; } .bar .bar-name { font-size: 1.05rem; white-space: normal; width: min-content; } .bar .bar-btn { padding: 0 .75rem; } }
-@media (max-width: 359px) { .bar .bar-resume { display: none; } }
+/* The same bar as style.css on his site; change both together. Sticky instead of fixed, so the page needs no top padding. */
+.bar { --edge: max(var(--gutter), calc((100% - 1328px) / 2)); position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 1.5rem; height: 56px; padding: 0 var(--edge); background: #000; border-bottom: 1px solid transparent; }
+.bar:has(#nav:popover-open) { border-bottom-color: var(--rule); }
+.bar-name { display: inline-flex; align-items: center; min-height: 44px; font: 800 1.35rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
+.bar .btn { min-height: 44px; padding: .4rem .95rem; font-size: 1rem; }
+.bar-cta { display: flex; gap: .45rem; margin-left: auto; }
+.bar-menu span + span, .bar:has(#nav:popover-open) .bar-menu span:first-child { display: none; }
+.bar:has(#nav:popover-open) .bar-menu span + span { display: inline; }
+#nav { border: 0; color: var(--fg); background: #000; }
+#nav a { display: flex; align-items: center; text-decoration: none; white-space: nowrap; }
+@media (min-width: 1200px) {
+  #nav { position: static; display: flex; align-items: center; gap: 1.35rem; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; overflow: visible; }
+  #nav a { min-height: 44px; font-size: 1rem; color: var(--fg-2); }
+  #nav a:hover { color: var(--fg); text-decoration: underline; }
+  #nav a[aria-current] { color: var(--fg); box-shadow: inset 0 -2px var(--fg); }
+  #nav .nav-more, .bar .bar-menu { display: none; }
+  .bar-cta { margin-left: 0; }
+}
+@media (max-width: 1199px) {
+  #nav { position: fixed; inset: 56px 0 0; width: 100%; height: auto; max-width: none; max-height: none; margin: 0; padding: 1rem var(--gutter) 2rem; overflow-y: auto; }
+  #nav a { min-height: 52px; font: 800 2rem/1 var(--display); text-transform: uppercase; border-bottom: 1px solid var(--rule); }
+  #nav .nav-more { font: 700 1.125rem/1 var(--body); text-transform: none; }
+  html:has(#nav:popover-open) { overflow: hidden; }
+  .bar .bar-github { display: none; }
+}
 
 main { padding: var(--s5) 0 var(--s6); }
 .eyebrow, .when { font-size: .9375rem; line-height: 1.45; color: var(--fg-3); } .eyebrow { margin-bottom: var(--s2); } .eyebrow a { display: inline-block; padding: .7rem 0; }
 .lede { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.45; color: var(--fg-2); max-width: 60ch; margin-top: var(--s3); }
 .meta { font: 600 .875rem/1.6 var(--mono); color: var(--fg-3); }
 .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: var(--s3); }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.2rem; font: 700 1rem/1 var(--body); color: #fff; border: 1px solid rgba(255, 255, 255, .55); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
-.btn:hover { border-color: #fff; background: rgba(255, 255, 255, .1); } .btn-fill { background: #fff; color: #000; border-color: #fff; } .btn-fill:hover { background: #000; color: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .6rem 1.2rem; font: 700 1.0625rem/1.1 var(--body); color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, .6); border-radius: 0; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { background: #fff; color: #000; border-color: #fff; } .btn-fill { background: #fff; color: #000; border-color: #fff; } .btn-fill:hover { background: #000; color: #fff; } .btn-fill:focus-visible { box-shadow: 0 0 0 3px #000; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; } .links a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .group { margin-top: var(--s5); } .group > h2 { margin-bottom: var(--s3); }
@@ -75,11 +88,14 @@ article h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: .92; } article 
 .prose a.file { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .6rem 1rem; border: 1px solid rgba(255, 255, 255, .55); text-decoration: none; } .prose a.file:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
 .embed { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--frame); overflow: hidden; }
 .embed.tall { aspect-ratio: auto; height: 560px; } .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.demo-embed { margin: 2em 0; } .demo-band { display: grid; gap: var(--s4); } [data-demo] { min-height: 800px; } @media (max-width: 700px) { [data-demo] { min-height: 1200px; } }
+.demo-embed { margin: 2em 0; } .demo-band { display: grid; gap: var(--s4); } [data-demo]:empty, .ebd-body:has(> .ebd-loading) { min-height: 100vh; } /* nothing on screen jumps as the demos load */
 .author { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--rule); color: var(--fg-2); } .author strong { color: #fff; } .author .links { margin-top: var(--s1); }
 footer { border-top: 1px solid var(--rule); padding: var(--s2) 0; color: var(--fg-3); font-size: .9375rem; } footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 0 var(--s3); flex-wrap: wrap; }
-@media (max-width: 640px) { body { font-size: 17px; } main { padding: var(--s4) 0 var(--s5); } .embed.tall { height: 480px; }
+@media (max-width: 640px) { body { font-size: 17px; } .btn { padding-inline: .8rem; font-size: 1rem; }
+  .bar { gap: .5rem; } .bar-name { width: min-content; font-size: 1.05rem; line-height: .95; white-space: normal; } .bar .btn { padding: .4rem .7rem; font-size: .9375rem; }
+  main { padding: var(--s4) 0 var(--s5); } .embed.tall { height: 480px; }
   .row { grid-template: "head pic" auto "text text" auto / minmax(0, 1fr) 104px; column-gap: var(--s2); } .row:not(:has(> img)) { grid-template: "head" auto "text" auto / minmax(0, 1fr); } .row > img { aspect-ratio: 1; } }
+@media (max-width: 359px) { .bar .bar-resume { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -87,8 +103,8 @@ footer { border-top: 1px solid var(--rule); padding: var(--s2) 0; color: var(--f
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <a class="bar-name" href="/">Andrew Rainsberger</a>
-<nav id="nav" popover aria-label="Main"><button class="bar-btn menu-only menu-close" type="button" popovertarget="nav" popovertargetaction="hide">Close</button><a href="/#curiomesh">Work</a><a href="/#engineering">Builds</a><a href="/#play">Play</a><a href="/#log">Experience</a><a href="/#video">Video</a><a href="/blog/">Blog</a><a href="/demos/" aria-current="page">Demos</a><a class="menu-only" href="https://github.com/CurioCrafter" rel="noopener">GitHub</a><a class="menu-only" href="https://linkedin.com/in/andrew-rainsberger-2b9b721b1" rel="noopener">LinkedIn</a></nav>
-<div class="bar-cta"><a class="bar-btn wide-only" href="https://github.com/CurioCrafter" rel="noopener">GitHub</a><a class="bar-btn bar-resume" href="/Andrew_Rainsberger_Tools_Engineer_Resume.pdf">Resume</a><a class="bar-btn bar-fill" href="mailto:andrewrainsberger@gmail.com">Email</a><button class="bar-btn menu-only" type="button" popovertarget="nav">Menu</button></div>
+<nav id="nav" popover aria-label="Main"><a href="/#curiomesh">Work</a><a href="/#engineering">Builds</a><a href="/#play">Play</a><a href="/#log">Experience</a><a href="/#video">Video</a><a href="/blog/">Blog</a><a href="/demos/" aria-current="page">Demos</a><a class="nav-more" href="https://github.com/CurioCrafter" rel="noopener">GitHub</a><a class="nav-more" href="https://linkedin.com/in/andrew-rainsberger-2b9b721b1" rel="noopener">LinkedIn</a></nav>
+<div class="bar-cta"><a class="btn bar-github" href="https://github.com/CurioCrafter" rel="noopener">GitHub</a><a class="btn bar-resume" href="/Andrew_Rainsberger_Tools_Engineer_Resume.pdf">Resume</a><a class="btn btn-fill" href="mailto:andrewrainsberger@gmail.com">Email</a><button class="btn bar-menu" type="button" popovertarget="nav"><span>Menu</span><span>Close</span></button></div>
 </header>
 <main id="main"><div class="wrap"><h1>Demos</h1>
       <p class="lede">Projects of my own that run in your browser. Built with AI coding agents.</p>
@@ -107,6 +123,6 @@ footer { border-top: 1px solid var(--rule); padding: var(--s2) 0; color: var(--f
     <div class="row-text"><p>Sketch a layout in 2D or block out a room in 3D, label everything, and export a picture plus a written description Claude can build from.</p><p class="meta">JavaScript · SVG · Three.js</p><div class="actions"><a class="btn btn-fill" href="https://curiocrafter.github.io/gridpaper/" target="_blank" rel="noopener" aria-label="Open it: Gridpaper">Open it</a><a class="btn" href="https://github.com/CurioCrafter/gridpaper" target="_blank" rel="noopener" aria-label="GitHub: Gridpaper">GitHub</a></div></div>
     <img src="/media/play-gridpaper.webp" alt="Gridpaper: a living-room blockout on a grid floor with numbered labels and the bevel panel open" width="800" height="450" loading="lazy" decoding="async"></article></section></div></main>
 <footer><div class="wrap"><span>© 2026 Andrew Rainsberger</span><span class="links"><a href="/#contact">Get in touch</a><a href="https://linkedin.com/in/andrew-rainsberger-2b9b721b1" rel="noopener">LinkedIn</a><a href="/privacy.html">Privacy</a></span></div></footer>
-<script src="/blog/visit.js" defer></script>
+<script src="/visit.js" defer></script>
 </body>
 </html>

@@ -188,18 +188,25 @@
   }
   document.querySelectorAll('[data-message]').forEach(function (b) { b.addEventListener('click', function () { opened = Date.now(); status.textContent = ''; dlg.showModal(); loadCheck(); }); });
   form.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+  var FAILED = 'That didn’t send. Please email me instead.';
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var btn = form.querySelector('[type=submit]'); btn.disabled = true; status.textContent = 'Sending…';
+    var btn = form.querySelector('[type=submit]'), d = Object.fromEntries(new FormData(form)), started = opened;
+    delete d['cf-turnstile-response'];
+    btn.disabled = true; status.textContent = 'Sending…';
     waitForToken().then(function () {
-      var d = Object.fromEntries(new FormData(form)); delete d['cf-turnstile-response'];
+      if (!dlg.open || opened !== started) return; // cancelled while waiting: don't send
       d.site = 'andrew'; d.elapsed = Date.now() - opened; d.turnstile = token;
-      return fetch('https://job-finder.andrewrainsberger.workers.dev/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
-    })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); }); })
-      .then(function () { form.reset(); status.textContent = 'Thanks! Your message is on its way.'; })
-      .catch(function (err) { status.textContent = (err && err.message) || 'That didn’t send. Please email me instead.'; })
-      .finally(function () { btn.disabled = false; token = ''; if (widget !== undefined) window.turnstile.reset(widget); });
+      return fetch('https://job-finder.andrewrainsberger.workers.dev/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().then(function (j) { return r.ok ? '' : j.error || FAILED; }); })
+        .catch(function () { return FAILED; })
+        .then(function (problem) {
+          if (!problem) form.reset();
+          status.textContent = problem || 'Thanks! Your message is on its way.';
+          token = ''; // a token works once
+          if (widget !== undefined) window.turnstile.reset(widget);
+        });
+    }).finally(function () { btn.disabled = false; });
   });
 })();
 
