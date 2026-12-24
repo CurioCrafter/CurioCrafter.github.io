@@ -3,11 +3,11 @@
 // themselves in as the camera descends. A lionfish swims through the name and lights each letter
 // it touches, the reef's creatures go about their business, the tagline types, then the page opens
 // through a widening hole. Plays once per browser (?intro forces it). The class "intro-on" is set
-// by the inline script in <head>; without it this file does nothing.
+// by head.js; without it this file does nothing.
 const html = document.documentElement;
+let finished = false;
 if (html.classList.contains('intro-on')) run().catch(end);
 
-let finished = false;
 function end() {
   if (finished) return;
   finished = true;
@@ -17,13 +17,6 @@ function end() {
 
 async function run() {
   try { localStorage.setItem('cc_intro_v2', '1'); } catch (e) {}
-
-  const THREE = await import('three');
-  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-  const { clone } = await import('three/addons/utils/SkeletonUtils.js');
-  const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js');
-  window.__introStarted = true;
-  const { MathUtils: M } = THREE;
 
   // ---------- DOM ----------
   const css = `
@@ -44,7 +37,7 @@ async function run() {
 #intro .ix-tag:not(:empty)::after{content:"_";animation:ixBlink .8s steps(1) infinite}
 @keyframes ixBlink{50%{opacity:0}}
 #intro .ix-skip{position:absolute;right:16px;bottom:16px;z-index:3;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;
-  font:600 12px/1 'Azeret Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px 14px;cursor:pointer}
+  font:700 15px/1 'Atkinson Hyperlegible',system-ui,sans-serif;min-height:44px;padding:0 16px;cursor:pointer}
 #intro .ix-skip:hover,#intro .ix-skip:focus-visible{border-color:#fff}
 @media (max-width:640px){#intro .ix-row{font-size:15.5vw}#intro .ix-row.ix-brand{font-size:6vw}#intro .ix-words{padding-bottom:34vh}}`;
   const root = document.createElement('div');
@@ -59,12 +52,20 @@ async function run() {
   document.body.appendChild(root);
   html.classList.add('intro-ready');
 
-  let t = 0, opening = null, skipping = false;
-  const skip = () => { if (!skipping && new URLSearchParams(location.search).get('intro') !== 'step') { skipping = true; reveal(0.7); } };
+  let t = 0, opening = null, skipping = false, ready = false;   // ready: the scene exists, so Skip can open the page through the hole
+  const skip = () => { if (!skipping && new URLSearchParams(location.search).get('intro') !== 'step') { skipping = true; if (ready) reveal(0.7); else end(); } };
   root.querySelector('.ix-skip').addEventListener('click', skip);
-  addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip(); }, { once: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip(); });
   addEventListener('wheel', skip, { once: true, passive: true });
   addEventListener('touchmove', skip, { once: true, passive: true });
+
+  const THREE = await import('three');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const { clone } = await import('three/addons/utils/SkeletonUtils.js');
+  const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js');
+  if (!html.classList.contains('intro-on')) return end();   // skipped, or head.js gave up waiting
+  window.__introStarted = true;
+  const { MathUtils: M } = THREE;
 
   // ---------- renderer: scene -> normals/depth target -> line-art pass ----------
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
@@ -228,7 +229,7 @@ async function run() {
   const timeout = new Promise((_, no) => setTimeout(() => no(new Error('slow')), 8000));
   const [lion, wreckG, archG, nameData] = await Promise.race([Promise.all([load('lionfish'), load('wreck'), load('arch'), fetch('media/intro/name.json?v=2').then(r => r.json())]), timeout]);
   await document.fonts.ready;
-  if (skipping) return;
+  if (finished) return;
 
   // the wreck: listing, half buried. shipPt(u, v, w) is a point in the ship's own frame (metres: across, up, bow-ward)
   let shipPt;
@@ -554,6 +555,7 @@ async function run() {
     renderer.render(snowScene, camera);
     if (fixed === undefined) requestAnimationFrame(frame);
   }
+  ready = true;
   window.__introStep = dt => frame(0, dt); // debugging: step the intro by hand
   if (new URLSearchParams(location.search).get('intro') !== 'step') requestAnimationFrame(frame); // ?intro=step: frozen, only __introStep moves it
 }
