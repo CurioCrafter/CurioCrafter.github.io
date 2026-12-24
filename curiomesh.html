@@ -27,7 +27,7 @@
 
 <header class="bar">
   <a class="bar-name" href="/">Andrew Rainsberger</a>
-  <nav class="bar-links" id="nav" popover aria-label="Main">
+  <nav id="nav" popover aria-label="Main">
     <a href="/#curiomesh">Work</a>
     <a href="/#engineering">Builds</a>
     <a href="/#play">Play</a>
@@ -35,12 +35,14 @@
     <a href="/#video">Video</a>
     <a href="/blog/">Blog</a>
     <a href="/demos/">Demos</a>
+    <a class="nav-more" href="https://github.com/CurioCrafter">GitHub</a>
+    <a class="nav-more" href="https://linkedin.com/in/andrew-rainsberger-2b9b721b1">LinkedIn</a>
   </nav>
   <div class="bar-cta">
-    <a class="bar-btn" href="https://github.com/CurioCrafter">GitHub</a>
-    <a class="bar-btn" href="/Andrew_Rainsberger_Tools_Engineer_Resume.pdf">Resume</a>
-    <a class="bar-btn bar-fill" href="mailto:andrewrainsberger@gmail.com">Email</a>
-    <button class="bar-btn" type="button" popovertarget="nav">Menu</button>
+    <a class="btn bar-github" href="https://github.com/CurioCrafter">GitHub</a>
+    <a class="btn bar-resume" href="/Andrew_Rainsberger_Tools_Engineer_Resume.pdf">Resume</a>
+    <a class="btn btn-fill" href="mailto:andrewrainsberger@gmail.com">Email</a>
+    <button class="btn bar-menu" type="button" popovertarget="nav"><span>Menu</span><span>Close</span></button>
   </div>
 </header>
 
@@ -49,10 +51,10 @@
   <h1>CurioMesh</h1>
   <div>
     <p class="lede">A free, open-source (GPLv3) Blender add-on that retopologises dense sculpts and photogrammetry scans into all-quad meshes, part by part, with a camera check on every result. Python for the Blender side, Rust for the slow steps.</p>
-    <p class="actions">
+    <div class="actions">
       <a class="btn btn-fill" href="https://github.com/CurioCrafter/CurioMesh/releases/latest">Download</a>
       <a class="btn" href="https://github.com/CurioCrafter/CurioMesh">GitHub</a>
-    </p>
+    </div>
   </div>
 </header>
 <ul class="facts">
@@ -121,11 +123,11 @@
 </section>
 
 <footer class="end">
-<p class="actions">
+<div class="actions">
   <a class="btn btn-fill" href="https://github.com/CurioCrafter/CurioMesh/releases/latest">Download</a>
   <a class="btn" href="https://github.com/CurioCrafter/CurioMesh">GitHub</a>
   <a class="btn" href="mailto:andrewrainsberger@gmail.com">Email me</a>
-</p>
+</div>
 <p class="links"><a href="/">Back to the portfolio</a><a href="https://linkedin.com/in/andrew-rainsberger-2b9b721b1">LinkedIn</a><a href="/blog/">Blog</a><a href="/demos/">Demos</a><a href="/privacy.html">Privacy</a></p>
 </footer>
 </main>

@@ -7,13 +7,12 @@
 .page .lede { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.45; }
 .page .links { font-size: .9375rem; }
 .page .links a { display: inline-flex; align-items: center; min-height: 44px; }
-.page .fine { font-size: .9375rem; }
-.page code { font: 600 .85em/1.4 var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+.page code { font: 600 1em/1.4 var(--mono); color: var(--fg); overflow-wrap: anywhere; }
 
 /* CurioMesh write-up */
 .top { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: end; }
 .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 2rem; list-style: none; margin: clamp(2.5rem, 7vh, 4.5rem) 0 0; padding: 1.25rem 0; border: solid var(--rule); border-width: 1px 0; }
-.page .facts li { font-size: .9375rem; line-height: 1.45; }
+.page .facts li { font-size: 1.0625rem; line-height: 1.45; }
 .facts b { display: block; margin-bottom: .35rem; font: 800 clamp(1.5rem, 2.2vw, 2rem)/1 var(--display); text-transform: uppercase; }
 .part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1000px); gap: 1.5rem 2rem; padding-top: clamp(4rem, 11vh, 6rem); }
 .page .part h2 { margin: 0; padding: 0; border: 0; font-size: clamp(2.25rem, 2.6vw, 2.5rem); line-height: .95; }
