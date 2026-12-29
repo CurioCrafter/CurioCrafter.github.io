@@ -11,19 +11,19 @@
 <meta property="og:description" content="Blender Python tools and asset pipelines, Godot/OpenXR gameplay on Shipwreck Discovery (Steam, Meta Quest), and CurioMesh, open-source Blender retopology.">
 <link rel="canonical" href="https://curiocrafter.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://curiocrafter.github.io/#site","url":"https://curiocrafter.github.io/","name":"Andrew Rainsberger","inLanguage":"en"},{"@type":"ProfilePage","@id":"https://curiocrafter.github.io/#page","url":"https://curiocrafter.github.io/","isPartOf":{"@id":"https://curiocrafter.github.io/#site"},"mainEntity":{"@id":"https://curiocrafter.github.io/#andrew"}},{"@type":"Person","@id":"https://curiocrafter.github.io/#andrew","name":"Andrew Rainsberger","url":"https://curiocrafter.github.io/","jobTitle":"AI-Assisted Tools and Pipeline Engineer","worksFor":{"@type":"Organization","name":"AquaticXR","url":"https://aquaticxr.com/"},"address":{"@type":"PostalAddress","addressLocality":"Joplin","addressRegion":"MO","addressCountry":"US"},"knowsAbout":["Blender Python","Rust","Godot","OpenXR","Retopology","3D asset pipelines","VR development"],"sameAs":["https://linkedin.com/in/andrew-rainsberger-2b9b721b1","https://github.com/CurioCrafter","https://youtube.com/@CurioCrafter-r1w"]}]}</script>
-<meta property="og:image" content="https://curiocrafter.github.io/media/og-home.jpg">
+<meta property="og:image" content="https://curiocrafter.github.io/media/og-films.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://curiocrafter.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Andrew Rainsberger · AI-Assisted Tools &amp; Pipeline Engineer for 3D and VR">
 <meta name="twitter:description" content="Blender Python tools and asset pipelines, Godot/OpenXR gameplay on Shipwreck Discovery (Steam, Meta Quest), and CurioMesh, open-source Blender retopology.">
-<meta name="twitter:image" content="https://curiocrafter.github.io/media/og-home.jpg">
+<meta name="twitter:image" content="https://curiocrafter.github.io/media/og-films.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/CurioCut.woff2?v=31" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ink11">
+<link rel="stylesheet" href="style.css?v=ink13">
 <style>html.intro-on body { overflow: hidden; } html.intro-on:not(.intro-ready) body::after { content: ""; position: fixed; inset: 0; background: #000; z-index: 9998; }</style>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <script src="head.js?v=1"></script>
@@ -35,10 +35,10 @@
   <a class="bar-name" href="#top">Andrew Rainsberger</a>
   <nav id="nav" popover aria-label="Main">
     <a href="#curiomesh" data-covers="curiomesh shipwreck lionfish">Work</a>
+    <a href="#video" data-covers="video">Video</a>
     <a href="#engineering" data-covers="engineering">Builds</a>
     <a href="#play" data-covers="play">Play</a>
     <a href="#log" data-covers="log">Experience</a>
-    <a href="#video" data-covers="video">Video</a>
     <a href="/blog/">Blog</a>
     <a href="/demos/">Demos</a>
     <a class="nav-more" href="https://github.com/CurioCrafter">GitHub</a>
@@ -60,7 +60,7 @@
     <h1 class="hero-name ink" id="h-name"><span>Andrew</span> <span>Rainsberger</span></h1>
     <div class="hero-text">
       <p class="hero-role">AI-assisted tools &amp; pipeline engineer for 3D and VR</p>
-      <p class="lede">I build Blender tools, asset pipelines and Godot/OpenXR gameplay. My work is in a VR game on Steam and Meta Quest, and in a free Blender add-on with 115 GitHub stars.</p>
+      <p class="lede">I work on a VR diving game for Steam and Meta Quest, make its Blender films, and build a free Blender add-on with 118 GitHub stars.</p>
       <div class="actions">
         <a class="btn btn-fill" href="mailto:andrewrainsberger@gmail.com">Email me</a>
         <a class="btn" href="Andrew_Rainsberger_Tools_Engineer_Resume.pdf">Resume (PDF)</a>
@@ -70,16 +70,19 @@
   </div>
   <div class="panels">
     <figure class="panel">
-      <div class="panel-pic"><img src="media/hero-reef.webp" srcset="media/hero-reef-900.webp 900w, media/hero-reef.webp 1600w" sizes="(max-width: 640px) 100vw, 62vw" width="1600" height="900" fetchpriority="high" alt="Shipwreck Discovery: a diver swims toward a blue wreck over a bright coral reef, from the game's trailer"></div>
+      <div class="panel-pic">
+        <video class="clip" muted loop playsinline controls preload="none" width="1080" height="608" poster="media/hero-films.webp" aria-label="Shots from my Blender films: divers under a wreck, an orca taking a great white, a ship settling on the seabed, a lionfish"><source src="media/hero-films.mp4" type="video/mp4"></video>
+        <div class="clip-row"></div>
+      </div>
       <figcaption>
-        <div><h2 class="panel-name"><a href="#shipwreck">Shipwreck Discovery</a></h2><span>VR diving game on Steam and Meta Quest. I'm a credited developer.</span></div>
-        <a class="btn" href="media/reel.mp4" data-trailer>Watch the trailer (1:18)</a>
+        <div><h2 class="panel-name"><a href="#shipwreck">Shipwreck Discovery</a></h2><span>I'm a credited developer and make its Blender films.</span></div>
+        <a class="btn" href="#video">Watch the films</a>
       </figcaption>
     </figure>
     <figure class="panel">
       <div class="panel-pic"><img src="media/hero-mesh-1800.webp" srcset="media/hero-mesh-900.webp 900w, media/hero-mesh-1800.webp 1800w" sizes="(max-width: 640px) 100vw, 44vw" width="1800" height="1262" alt="Air compressor cylinders in wireframe: the dense original on the left half, the cleaner CurioMesh quads on the right half"></div>
       <figcaption>
-        <div><h2 class="panel-name"><a href="#curiomesh">CurioMesh</a></h2><span>My free Blender add-on: dense mesh in, clean quads out.</span></div>
+        <div><h2 class="panel-name"><a href="#curiomesh">CurioMesh</a></h2><span>My free Blender add-on for heavy 3D models. Version 1.1 is out.</span></div>
       </figcaption>
     </figure>
   </div>
@@ -87,21 +90,22 @@
 
 <section class="stop ruled" id="curiomesh" aria-labelledby="h-curiomesh">
   <h2 class="ink" id="h-curiomesh">CurioMesh</h2>
-  <p class="lede">Free automatic retopology for Blender. It turns a dense model or scan into clean quads, part by part, then checks the result against the original with a camera from six sides.</p>
-  <p class="meta">Free and open source (GPLv3) · Python · Blender API · Rust core · <span class="nb">AI-agent assisted</span></p>
+  <p class="lede">Free tool for heavy 3D models. It makes a lighter copy that keeps the UVs and materials, or rebuilds a dense scan as clean quads, and checks the result against the original.</p>
+  <p class="meta">Version 1.1 · Free and open source (GPLv3) · Blender add-on and desktop app · Python · Rust core · <span class="nb">AI-agent assisted</span></p>
   <div class="mesh">
     <figure class="ba">
       <div class="ba-stage">
-        <img class="ba-after" src="media/cm-compressor-after.webp" width="1520" height="1070" loading="lazy" alt="CurioMesh result in wireframe: large, clean quads">
-        <img class="ba-before" src="media/cm-compressor-before.webp" width="1520" height="1070" loading="lazy" alt="Original air compressor in wireframe: dense triangles">
+        <img class="ba-after" src="media/cm-lighter-after.webp" width="1520" height="1070" loading="lazy" alt="Lighter copy in wireframe: far fewer triangles, same shape">
+        <img class="ba-before" src="media/cm-lighter-before.webp" width="1520" height="1070" loading="lazy" alt="Original air compressor in wireframe: dense triangles">
         <span class="ba-tag" aria-hidden="true">Original</span><span class="ba-tag" aria-hidden="true">CurioMesh</span>
         <span class="ba-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6zM15 6l6 6-6 6z"/></svg></span>
         <input type="range" min="0" max="100" value="50" aria-label="Compare the original with the CurioMesh result" aria-valuetext="50% original">
       </div>
       <div class="ba-row">
-        <figcaption aria-live="polite">Air compressor: 79,042 faces to 16,258 quads</figcaption>
+        <figcaption aria-live="polite">Lighter copy: 79,042 triangles to 19,759</figcaption>
         <div class="ba-pick tabs" role="group" aria-label="Choose a model">
-          <button type="button" aria-pressed="true" data-model="compressor" data-text="Air compressor: 79,042 faces to 16,258 quads">Air compressor</button>
+          <button type="button" aria-pressed="true" data-model="lighter" data-text="Lighter copy: 79,042 triangles to 19,759">Lighter copy</button>
+          <button type="button" aria-pressed="false" data-model="compressor" data-text="New quads: 79,042 faces to 16,258 quads">New quads</button>
           <button type="button" aria-pressed="false" data-model="chess" data-text="Chess set, 33 pieces: 76,920 faces to 10,452 quads">Chess set</button>
         </div>
       </div>
@@ -110,10 +114,11 @@
       <p class="fact">47 minutes to about 5</p>
       <p class="fact-note">One 1.26-million-face scan, after I moved the heavy steps from Python to a Rust core.</p>
       <ul class="did">
-        <li>Redo any single part without touching the rest.</li>
-        <li>CI checks the Rust core against the Python reference on every push.</li>
-        <li>Blender 3.6 to 5.2 on Windows, Linux and macOS.</li>
-        <li>115 GitHub stars and 21 releases (December 2026).</li>
+        <li>Version 1.1 uses less than half the triangles 1.0 did for the same request, measured on four models.</li>
+        <li>One button makes the UVs, baked maps and three detail levels, for one model or a whole folder.</li>
+        <li>An AI agent can run the desktop app: open a model, change settings, check the result.</li>
+        <li>Blender 3.6 to 5.2 on Windows, Linux and macOS, with CI on every push.</li>
+        <li>118 GitHub stars and 23 releases (December 2026).</li>
       </ul>
       <div class="actions">
         <a class="btn btn-fill" href="curiomesh.html">Read the write-up</a>
@@ -131,15 +136,15 @@
   <p class="meta">Game Developer &amp; 3D Technical Artist · July 2026 to now · Godot 4 · GDScript · OpenXR · Blender · <span class="nb">AI-agent assisted</span></p>
 
   <figure class="stage flush">
-    <video class="clip" data-clips muted loop playsinline controls preload="none" width="1280" height="720" poster="media/sw-critters.webp" aria-label="Shipwreck Discovery, in-game footage"><source src="media/sw-critters.mp4" type="video/mp4"></video>
+    <video class="clip" data-clips muted loop playsinline controls preload="none" width="1280" height="654" poster="media/sw-ssus.webp" aria-label="Shipwreck Discovery footage"><source src="media/sw-ssus.mp4" type="video/mp4"></video>
     <div class="clip-row edge">
       <div class="tabs" role="group" aria-label="Choose a clip">
-        <button type="button" aria-pressed="true" data-src="media/sw-critters" data-text="I built 37 species for the experimental branch, each placed by its real Gulf of Mexico habitat. One shader animates every limb, so the whole field runs cheaply on Quest.">Seafloor critters</button>
-        <button type="button" aria-pressed="false" data-src="media/sw-hammerhead-2" data-text="A hammerhead passes the wreck.">Hammerhead pass</button>
+        <button type="button" aria-pressed="true" data-src="media/sw-ssus" data-text="Inside the SS United States. I'm rebuilding her rooms in Blender for a new level: the wreck as it is now, with the original fittings fading in as white outlines.">SS United States</button>
+        <button type="button" aria-pressed="false" data-src="media/sw-critters" data-text="I built 37 species for the experimental branch, each placed by its real Gulf of Mexico habitat. One shader animates every limb, so the whole field runs cheaply on Quest.">Seafloor critters</button>
         <button type="button" aria-pressed="false" data-src="media/sw-brine" data-text="The brine lake.">Brine lake</button>
       </div>
     </div>
-    <figcaption class="edge"><span class="clip-text" aria-live="polite">I built 37 species for the experimental branch, each placed by its real Gulf of Mexico habitat. One shader animates every limb, so the whole field runs cheaply on Quest.</span></figcaption>
+    <figcaption class="edge"><span class="clip-text" aria-live="polite">Inside the SS United States. I'm rebuilding her rooms in Blender for a new level: the wreck as it is now, with the original fittings fading in as white outlines.</span></figcaption>
   </figure>
 
   <img class="coral flush" src="media/sw-retopo.webp" srcset="media/sw-retopo-900.webp 900w, media/sw-retopo.webp 1800w" sizes="100vw" width="1800" height="1000" loading="lazy" alt="Elkhorn coral: the baked real-time result beside its retopologized wireframe">
@@ -189,20 +194,41 @@
   </div>
 </section>
 
+<section class="stop far" id="video" aria-labelledby="h-video">
+  <h2 class="ink" id="h-video">Blender films</h2>
+  <p class="lede">Short true stories from the sea, made to promote Shipwreck Discovery. Claude drives Blender to build, animate and render the shots, ElevenLabs voices them, and I direct and cut.</p>
+  <div class="rail six">
+    <a href="media/short-BlueRingedOctopus.mp4" data-video><span class="poster"><img src="media/short-BlueRingedOctopus.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>The octopus you should never pick up</b></a>
+    <a href="media/short-StonefishXray.mp4" data-video><span class="poster"><img src="media/short-StonefishXray.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>What if you stepped on a stonefish?</b></a>
+    <a href="media/short-OrcasVsGreatWhite.mp4" data-video><span class="poster"><img src="media/short-OrcasVsGreatWhite.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>Orcas vs. a great white</b></a>
+    <a href="media/short-CookiecutterShark.mp4" data-video><span class="poster"><img src="media/short-CookiecutterShark.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>The shark that takes cookie bites</b></a>
+    <a href="media/short-WhaleWouldntLetGo.mp4" data-video><span class="poster"><img src="media/short-WhaleWouldntLetGo.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>The whale that wouldn't let go</b></a>
+    <a href="media/short-BikiniReef.mp4" data-video><span class="poster"><img src="media/short-BikiniReef.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>They nuked this reef. It grew back.</b></a>
+  </div>
+  <div class="actions">
+    <a class="btn btn-fill" href="media/reel.mp4" data-trailer>Game trailer (1:18)</a>
+    <a class="btn" href="https://www.youtube.com/@AquaticXR">More on YouTube</a>
+  </div>
+
+  <p class="statement">120 million views</p>
+  <div class="channel">
+    <div>
+      <p class="lede">on <a href="https://youtube.com/@CurioCrafter-r1w">CurioCrafter</a>, the YouTube channel I run with my family. 95,600 subscribers (December 2026).</p>
+      <p>We write, pick and edit the AI-made shorts by hand. It taught me what holds a stranger in the first two seconds, and I use that in trailers, onboarding and game feel.</p>
+    </div>
+    <div class="rail">
+        <a href="https://www.youtube.com/shorts/LudDlMaSVOY"><img src="media/yt-LudDlMaSVOY.webp" width="540" height="960" alt="Thumbnail: tiny lint monster facing a cat" loading="lazy"><b>59 million views</b><span>Tiny Lint Monster's Confidence Was Absolutely Destroyed</span></a>
+        <a href="https://www.youtube.com/shorts/dnHY_KKX-LM"><img src="media/yt-dnHY_KKX-LM.webp" width="540" height="960" alt="Thumbnail: cat holding a small furious alien" loading="lazy"><b>17 million views</b><span>Cat Caught an Alien and the Alien Is Absolutely Furious About It</span></a>
+        <a href="https://www.youtube.com/shorts/vXHxQzhTOKU"><img src="media/yt-vXHxQzhTOKU.webp" width="540" height="960" alt="Thumbnail: giant blobfish and a cat" loading="lazy"><b>11 million views</b><span>Giant Blobfish Regrets Opening Its Mouth to This Cat</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="stop ruled" id="engineering" aria-labelledby="h-eng">
   <h2 class="ink" id="h-eng">Builds</h2>
   <p class="lede">Projects of my own, built with AI coding agents. Three of them run in your browser.</p>
 
   <div class="builds">
-    <article class="build" id="sector">
-      <img src="media/sector-galaxy.webp" width="800" height="600" loading="lazy" alt="Sector War galaxy view with empire borders, hyperlanes and the empire standings panel">
-      <h3>Sector War</h3>
-      <div class="build-text">
-        <p>Real-time space strategy for up to eight players. A deterministic engine keeps everyone in sync, and 81 automated tests, bot matches and a soak runner keep it honest. The whole game is one 8&nbsp;MB HTML file.</p>
-        <p class="meta">TypeScript · Node · WebSockets</p>
-      </div>
-      <div class="actions"><a class="btn btn-fill" href="play/sector-war.html" target="_blank" rel="noopener" aria-label="Play it: Sector War">Play it</a></div>
-    </article>
     <article class="build" id="visualizer">
       <img src="media/play-visualizer.webp" width="960" height="540" loading="lazy" alt="Music Visualizer: an ocean-liner wreck on the sea floor, its portholes lit as a spectrum">
       <h3>Music Visualizer</h3>
@@ -229,11 +255,20 @@
         <p class="meta">Blender API · OpenXR · Index and Quest controllers</p>
       </div>
     </article>
+    <article class="build" id="sector">
+      <img src="media/sector-galaxy.webp" width="800" height="600" loading="lazy" alt="Sector War galaxy view with empire borders, hyperlanes and the empire standings panel">
+      <h3>Sector War</h3>
+      <div class="build-text">
+        <p>Real-time space strategy for up to eight players, in one 8&nbsp;MB HTML file.</p>
+        <p class="meta">TypeScript · Node · WebSockets</p>
+      </div>
+      <div class="actions"><a class="btn btn-fill" href="play/sector-war.html" target="_blank" rel="noopener" aria-label="Play it: Sector War">Play it</a></div>
+    </article>
     <article class="build" id="cuprum">
       <img src="media/cuprum-hexapod.webp" width="1280" height="800" loading="lazy" alt="Cuprum Robot Sim: a hexapod robot with servos and wiring standing on its generated board">
       <h3>Cuprum</h3>
       <div class="build-text">
-        <p>Describe a robot in one file. Cuprum routes its KiCad board, simulates the robot on that exact board, writes starter firmware and packages the order.</p>
+        <p>Describe a robot in one file and get its KiCad board, a simulation and starter firmware.</p>
         <p class="meta">TypeScript · Three.js · KiCad · Arduino</p>
       </div>
     </article>
@@ -306,32 +341,6 @@
   </div>
 </section>
 
-<section class="stop far" id="video" aria-labelledby="h-video">
-  <h2 id="h-video">Video</h2>
-  <p class="statement">120 million views</p>
-  <p class="lede">on <a href="https://youtube.com/@CurioCrafter-r1w">CurioCrafter</a>, the YouTube channel I run with my family. We write, pick and edit the AI-made shorts by hand. 95,600 subscribers (December 2026).</p>
-  <div class="rails">
-    <div>
-      <h3>For the channel</h3>
-      <p>Making things for a feed taught me what holds a stranger in the first two seconds. I bring that to game feel, onboarding and trailers.</p>
-      <div class="rail">
-        <a href="https://www.youtube.com/shorts/LudDlMaSVOY"><img src="media/yt-LudDlMaSVOY.webp" width="540" height="960" alt="Thumbnail: tiny lint monster facing a cat" loading="lazy"><b>59 million views</b><span>Tiny Lint Monster's Confidence Was Absolutely Destroyed</span></a>
-        <a href="https://www.youtube.com/shorts/dnHY_KKX-LM"><img src="media/yt-dnHY_KKX-LM.webp" width="540" height="960" alt="Thumbnail: cat holding a small furious alien" loading="lazy"><b>17 million views</b><span>Cat Caught an Alien and the Alien Is Absolutely Furious About It</span></a>
-        <a href="https://www.youtube.com/shorts/vXHxQzhTOKU"><img src="media/yt-vXHxQzhTOKU.webp" width="540" height="960" alt="Thumbnail: giant blobfish and a cat" loading="lazy"><b>11 million views</b><span>Giant Blobfish Regrets Opening Its Mouth to This Cat</span></a>
-      </div>
-    </div>
-    <div>
-      <h3>For the studio</h3>
-      <p>The Shipwreck Discovery shorts come out of a pipeline I built: Claude drives Blender to build, animate and render the shots, ElevenLabs voices them, and I direct and cut. <a href="https://www.youtube.com/@AquaticXR">AquaticXR on YouTube</a></p>
-      <div class="rail">
-        <a href="media/short-WhaleWouldntLetGo.mp4" data-video><span class="poster"><img src="media/short-WhaleWouldntLetGo.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>The whale that wouldn't let go</b></a>
-        <a href="media/short-OrcasVsGreatWhite.mp4" data-video><span class="poster"><img src="media/short-OrcasVsGreatWhite.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>Orcas vs. a great white</b></a>
-        <a href="media/short-ColossalSquid.mp4" data-video><span class="poster"><img src="media/short-ColossalSquid.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>Colossal squid</b></a>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="stop floor" id="contact" aria-labelledby="h-contact">
@@ -390,7 +399,7 @@
   <iframe title="Demo" loading="lazy" allow="autoplay; fullscreen"></iframe>
 </dialog>
 
-<script src="main.js?v=ink4" defer></script>
+<script src="main.js?v=ink4b" defer></script>
 <script src="visit.js" defer></script>
 <script src="/ga.js" defer></script>
 </body>

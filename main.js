@@ -101,7 +101,7 @@
   range.addEventListener("input", slide); slide();
   choose(ba.querySelector(".ba-pick"), btn => {
     for (const side of ["before", "after"]) ba.querySelector(".ba-" + side).src = `media/cm-${btn.dataset.model}-${side}.webp`;
-    ba.querySelector(".ba-before").alt = `Original ${btn.textContent.toLowerCase()} in wireframe: dense triangles`;
+    ba.querySelector(".ba-before").alt = "Original model in wireframe: dense triangles";
     ba.querySelector("figcaption").textContent = btn.dataset.text;
   });
 

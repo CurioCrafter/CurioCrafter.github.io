@@ -20,7 +20,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/CurioCut.woff2?v=31" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=ink11">
-<link rel="stylesheet" href="/page.css?v=1">
+<link rel="stylesheet" href="/page.css?v=2">
 </head>
 <body class="page">
 <a class="skip" href="#main">Skip to the text</a>
@@ -50,7 +50,7 @@
 <header class="top">
   <h1>CurioMesh</h1>
   <div>
-    <p class="lede">A free, open-source (GPLv3) Blender add-on that retopologises dense sculpts and photogrammetry scans into all-quad meshes, part by part, with a camera check on every result. Python for the Blender side, Rust for the slow steps.</p>
+    <p class="lede">A free, open-source (GPLv3) tool that makes heavy 3D models light enough for games and headsets. It makes lighter copies that keep their UVs, or rebuilds dense sculpts and scans as all-quad meshes. Blender add-on and desktop app, with a Rust core.</p>
     <div class="actions">
       <a class="btn btn-fill" href="https://github.com/CurioCrafter/CurioMesh/releases/latest">Download</a>
       <a class="btn" href="https://github.com/CurioCrafter/CurioMesh">GitHub</a>
@@ -58,8 +58,8 @@
   </div>
 </header>
 <ul class="facts">
-  <li><b>115</b> GitHub stars</li>
-  <li><b>21</b> releases</li>
+  <li><b>118</b> GitHub stars</li>
+  <li><b>23</b> releases</li>
   <li><b>47 min to about 5</b> on a 1.26M-face scan</li>
   <li><b>Blender 3.6 to 5.2</b> on Windows, Linux and macOS</li>
 </ul>
@@ -69,6 +69,30 @@
 <div>
 <p>Artists get dense meshes from sculpts, scans and high-poly game assets, and need a clean low-poly all-quad version. Automatic remeshers redo the whole object and give you little way to tell whether the result still looks like the original. Big scans make it worse: a run can take most of an hour.</p>
 <p>CurioMesh works one loose part at a time, measures every result against the source, and lets the artist redo only the part that still looks wrong. It runs on the user's PC and uploads nothing.</p>
+</div>
+</section>
+
+<section class="part">
+<h2>New in 1.1</h2>
+<div>
+<figure><img src="media/cm-lighter-pair.webp" width="1920" height="1080" alt="The same air compressor twice in wireframe: 79,042 triangles on the left, 19,759 on the right" loading="lazy">
+<figcaption>Reduce for Games on a free CC0 Poly Haven model: 79,042 triangles to 19,759. The shape moved by at most 0.028% of the model's size over 99% of the surface.</figcaption></figure>
+<h3>Less than half the triangles of 1.0</h3>
+<p>I asked both versions for a quarter of the same four models and measured each result against its original with one script. 1.0 counted a quad as one face, so its quarter came out at about half the triangles. 1.1 counts triangles and still stays closer to the original.</p>
+<figure><img src="media/cm-10-vs-11.webp" width="1920" height="1080" alt="The same model reduced by version 1.0 to 41,406 triangles and by version 1.1 to 19,759" loading="lazy"></figure>
+<div class="tablewrap"><table class="vs"><thead><tr><th scope="col">Model</th><th scope="col">Original</th><th scope="col">1.0</th><th scope="col">1.1</th><th scope="col">Shape off by</th></tr></thead><tbody>
+<tr><th scope="row">Air compressor</th><td>79,042</td><td>41,406</td><td>19,759</td><td>0.163% to 0.028%</td></tr>
+<tr><th scope="row">Drill press</th><td>58,526</td><td>31,648</td><td>14,627</td><td>0.132% to 0.044%</td></tr>
+<tr><th scope="row">Chess set</th><td>76,920</td><td>41,910</td><td>19,208</td><td>0.063% to 0.037%</td></tr>
+<tr><th scope="row">Marble bust</th><td>17,456</td><td>9,232</td><td>4,364</td><td>0.166% to 0.119%</td></tr>
+</tbody></table></div>
+<p>All counts are triangles. "Shape off by" is the largest distance over 99% of the surface, as a share of the model's size, for 1.0 and then 1.1.</p>
+<h3>Reduce for Games</h3>
+<p>Most game models already look right and are only too heavy. You choose a number of triangles, or how close a player will get, and see the lighter copy before anything changes. It keeps the UVs and materials and says from what distance the change in shape would show.</p>
+<h3>Make Game-Ready and Batch a Folder</h3>
+<p>One button makes the lighter mesh, new UVs, baked maps and three detail levels for the chosen engine. Batch a Folder does it for every model in a folder and lists the failures first in its report.</p>
+<h3>A desktop app an AI agent can run</h3>
+<p>The app works without Blender. An agent can open a model, press the buttons, read the numbers and look at the result through the same interface I use, without touching the mouse. I test the app that way: 61 checks press its real controls.</p>
 </div>
 </section>
 

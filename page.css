@@ -64,3 +64,8 @@
   .part figure img { max-width: 5in; }
   h2, h3 { break-after: avoid; }
 }
+.tablewrap { overflow-x: auto; margin: 1.5rem 0; }
+.vs { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.vs th, .vs td { padding: .6rem 1rem .6rem 0; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+.vs thead th { font: 600 .78rem/1.6 var(--mono); color: var(--fg-3); }
+.vs td:nth-child(4) { font-weight: 700; }
