@@ -50,6 +50,8 @@
 }
 @media (max-width: 640px) {
   .page p, .page li { font-size: 1.0625rem; }
+  .page .vs { font-size: .875rem; }
+  .page .vs th, .page .vs td { padding-right: .5rem; white-space: normal; }
 }
 
 @media print {

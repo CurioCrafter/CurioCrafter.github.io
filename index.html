@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/CurioCut.woff2?v=31" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ink13">
+<link rel="stylesheet" href="style.css?v=ink14">
 <style>html.intro-on body { overflow: hidden; } html.intro-on:not(.intro-ready) body::after { content: ""; position: fixed; inset: 0; background: #000; z-index: 9998; }</style>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <script src="head.js?v=1"></script>
@@ -71,7 +71,7 @@
   <div class="panels">
     <figure class="panel">
       <div class="panel-pic">
-        <video class="clip" muted loop playsinline controls preload="none" width="1080" height="608" poster="media/hero-films.webp" aria-label="Shots from my Blender films: divers under a wreck, an orca taking a great white, a ship settling on the seabed, a lionfish"><source src="media/hero-films.mp4" type="video/mp4"></video>
+        <video class="clip" muted loop playsinline controls preload="none" width="1080" height="608" poster="media/hero-films-2.webp" aria-label="Shots from my Blender films: divers under a wreck, a coral reef, a thresher shark whipping its tail, a moray eel biting a fish, a megalodon, a giant squid's eye, two orcas"><source src="media/hero-films-2.mp4" type="video/mp4"></video>
         <div class="clip-row"></div>
       </div>
       <figcaption>
@@ -80,7 +80,7 @@
       </figcaption>
     </figure>
     <figure class="panel">
-      <div class="panel-pic"><img src="media/hero-mesh-1800.webp" srcset="media/hero-mesh-900.webp 900w, media/hero-mesh-1800.webp 1800w" sizes="(max-width: 640px) 100vw, 44vw" width="1800" height="1262" alt="Air compressor cylinders in wireframe: the dense original on the left half, the cleaner CurioMesh quads on the right half"></div>
+      <div class="panel-pic"><img src="media/hero-lion.webp" width="958" height="870" alt="A lion bust in wireframe, split down the middle: the dense original on the left, the lighter CurioMesh copy on the right"><span class="ba-tag">47,214 triangles</span><span class="ba-tag">11,802</span></div>
       <figcaption>
         <div><h2 class="panel-name"><a href="#curiomesh">CurioMesh</a></h2><span>My free Blender add-on for heavy 3D models. Version 1.1 is out.</span></div>
       </figcaption>
@@ -105,8 +105,8 @@
         <figcaption aria-live="polite">Lighter copy: 79,042 triangles to 19,759</figcaption>
         <div class="ba-pick tabs" role="group" aria-label="Choose a model">
           <button type="button" aria-pressed="true" data-model="lighter" data-text="Lighter copy: 79,042 triangles to 19,759">Lighter copy</button>
-          <button type="button" aria-pressed="false" data-model="compressor" data-text="New quads: 79,042 faces to 16,258 quads">New quads</button>
-          <button type="button" aria-pressed="false" data-model="chess" data-text="Chess set, 33 pieces: 76,920 faces to 10,452 quads">Chess set</button>
+          <button type="button" aria-pressed="false" data-model="compressor" data-text="New quads: rebuilt with about a fifth of the faces">New quads</button>
+          <button type="button" aria-pressed="false" data-model="chess" data-text="Chess set, 33 pieces: rebuilt with under 14% of the faces">Chess set</button>
         </div>
       </div>
     </figure>
@@ -117,7 +117,8 @@
         <li>Version 1.1 uses less than half the triangles 1.0 did for the same request, measured on four models.</li>
         <li>One button makes the UVs, baked maps and three detail levels, for one model or a whole folder.</li>
         <li>An AI agent can run the desktop app: open a model, change settings, check the result.</li>
-        <li>Blender 3.6 to 5.2 on Windows, Linux and macOS, with CI on every push.</li>
+        <li>Runs in Blender 3.6 to 5.2 on Windows, Linux and macOS.</li>
+        <li>CI checks the Rust core against the Python reference on every push.</li>
         <li>118 GitHub stars and 23 releases (December 2026).</li>
       </ul>
       <div class="actions">
@@ -136,20 +137,19 @@
   <p class="meta">Game Developer &amp; 3D Technical Artist · July 2026 to now · Godot 4 · GDScript · OpenXR · Blender · <span class="nb">AI-agent assisted</span></p>
 
   <figure class="stage flush">
-    <video class="clip" data-clips muted loop playsinline controls preload="none" width="1280" height="654" poster="media/sw-ssus.webp" aria-label="Shipwreck Discovery footage"><source src="media/sw-ssus.mp4" type="video/mp4"></video>
+    <video class="clip" data-clips muted loop playsinline controls preload="none" width="1280" height="654" poster="media/sw-ssus-2.webp" aria-label="Shipwreck Discovery footage"><source src="media/sw-ssus-2.mp4" type="video/mp4"></video>
     <div class="clip-row edge">
       <div class="tabs" role="group" aria-label="Choose a clip">
-        <button type="button" aria-pressed="true" data-src="media/sw-ssus" data-text="Inside the SS United States. I'm rebuilding her rooms in Blender for a new level: the wreck as it is now, with the original fittings fading in as white outlines.">SS United States</button>
-        <button type="button" aria-pressed="false" data-src="media/sw-critters" data-text="I built 37 species for the experimental branch, each placed by its real Gulf of Mexico habitat. One shader animates every limb, so the whole field runs cheaply on Quest.">Seafloor critters</button>
-        <button type="button" aria-pressed="false" data-src="media/sw-brine" data-text="The brine lake.">Brine lake</button>
+        <button type="button" aria-pressed="true" data-src="media/sw-ssus-2" data-text="Inside the SS United States. I'm rebuilding her rooms in Blender for a new level: the wreck as it is now, with the lost fittings fading in as white ghosts.">SS United States</button>
+        <button type="button" aria-pressed="false" data-src="media/sw-critters-2" data-text="I built 37 species for the experimental branch, each placed by its real Gulf of Mexico habitat. One shader animates every limb in the field.">Seafloor critters</button>
       </div>
     </div>
-    <figcaption class="edge"><span class="clip-text" aria-live="polite">Inside the SS United States. I'm rebuilding her rooms in Blender for a new level: the wreck as it is now, with the original fittings fading in as white outlines.</span></figcaption>
+    <figcaption class="edge"><span class="clip-text" aria-live="polite">Inside the SS United States. I'm rebuilding her rooms in Blender for a new level: the wreck as it is now, with the lost fittings fading in as white ghosts.</span></figcaption>
   </figure>
 
   <img class="coral flush" src="media/sw-retopo.webp" srcset="media/sw-retopo-900.webp 900w, media/sw-retopo.webp 1800w" sizes="100vw" width="1800" height="1000" loading="lazy" alt="Elkhorn coral: the baked real-time result beside its retopologized wireframe">
   <div class="coral-text">
-    <h3>Coral that holds up on Quest</h3>
+    <h3>Coral, retopologized for Quest</h3>
     <p>I retopologize coral growth stages and large wreck assets, lay out UVs, bake PBR materials and deliver Godot-ready GLB files. Left: the baked elkhorn coral. Right: its new topology.</p>
   </div>
 
@@ -176,8 +176,8 @@
       <p class="meta">Published · team of three at AquaticXR, with Ian McLennan and Scott Gonnello · Godot 4.5 · <span class="nb">AI-agent assisted</span></p>
     </div>
     <figure class="lion-clip">
-      <video class="clip" muted loop playsinline controls preload="none" width="1280" height="588" poster="media/lion-gameplay.webp" aria-label="Lionfish Reef Heroes gameplay, recorded on a phone"><source src="media/lion-gameplay-2.mp4" type="video/mp4"></video>
-      <div class="clip-row"><figcaption>Gameplay, recorded on device</figcaption></div>
+      <video class="clip" muted loop playsinline controls preload="none" width="1280" height="720" poster="media/lion-gameplay-3.webp" aria-label="Lionfish Reef Heroes: spearing lionfish, then boss fights in several habitats"><source src="media/lion-gameplay-3.mp4" type="video/mp4"></video>
+      <div class="clip-row"><figcaption>Gameplay and boss fights, from the trailer</figcaption></div>
     </figure>
     <div class="lion-more">
       <ul class="did">
@@ -201,7 +201,7 @@
     <a href="media/short-BlueRingedOctopus.mp4" data-video><span class="poster"><img src="media/short-BlueRingedOctopus.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>The octopus you should never pick up</b></a>
     <a href="media/short-StonefishXray.mp4" data-video><span class="poster"><img src="media/short-StonefishXray.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>What if you stepped on a stonefish?</b></a>
     <a href="media/short-OrcasVsGreatWhite.mp4" data-video><span class="poster"><img src="media/short-OrcasVsGreatWhite.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>Orcas vs. a great white</b></a>
-    <a href="media/short-CookiecutterShark.mp4" data-video><span class="poster"><img src="media/short-CookiecutterShark.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>The shark that takes cookie bites</b></a>
+    <a href="media/short-CookiecutterShark.mp4" data-video><span class="poster"><img src="media/short-CookiecutterShark-2.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>The shark that takes cookie bites</b></a>
     <a href="media/short-WhaleWouldntLetGo.mp4" data-video><span class="poster"><img src="media/short-WhaleWouldntLetGo.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>The whale that wouldn't let go</b></a>
     <a href="media/short-BikiniReef.mp4" data-video><span class="poster"><img src="media/short-BikiniReef.webp" width="540" height="960" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>They nuked this reef. It grew back.</b></a>
   </div>
@@ -248,7 +248,7 @@
       <div class="actions"><a class="btn btn-fill" href="https://curiocrafter.github.io/gridpaper/" target="_blank" rel="noopener" aria-label="Open it: Gridpaper">Open it</a><a class="btn" href="https://github.com/CurioCrafter/gridpaper" target="_blank" rel="noopener" aria-label="GitHub: Gridpaper">GitHub</a></div>
     </article>
     <article class="build" id="clayspace">
-      <img src="media/vrb-eye.webp" width="1000" height="1124" loading="lazy" alt="View from inside the headset: a floating XR Workbench panel above a selected cube on Blender's grid">
+      <img src="media/vrb-eye-2.webp" width="700" height="570" loading="lazy" alt="View from inside the headset: a floating XR Workbench panel above a selected cube on Blender's grid">
       <h3>Clayspace</h3>
       <div class="build-text">
         <p>Modelling in Blender 5.1 from inside PC VR, with no paid add-ons. Hold the trigger to draw a box, sphere, cylinder or Boolean cutter, and release to commit.</p>

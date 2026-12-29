@@ -332,9 +332,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .panel-pic { flex-basis: 220px; }
   .panel figcaption { min-height: 0; padding: .9rem var(--gutter) 1.5rem; }
   /* rows of short pieces scroll sideways instead of stacking */
-  .cols, .rail { overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); margin-inline: calc(-1 * var(--gutter)); padding: 3px var(--gutter) .75rem; scrollbar-width: none; }
-  .cols > *, .rail a { scroll-snap-align: start; }
-  .cols { grid-template-columns: repeat(4, 66vw); gap: 1.25rem; margin-top: var(--s3); }
+  .rail { overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); margin-inline: calc(-1 * var(--gutter)); padding: 3px var(--gutter) .75rem; scrollbar-width: none; }
+  .rail a { scroll-snap-align: start; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: var(--s3); }
   .cols + .actions { margin-top: var(--s2); }
   .rail { grid-template-columns: repeat(3, 38vw); }
   .rail.six { grid-template-columns: repeat(6, 38vw); }
