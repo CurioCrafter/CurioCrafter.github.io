@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/CurioCut.woff2?v=31" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ink14">
+<link rel="stylesheet" href="style.css?v=ink15">
 <style>html.intro-on body { overflow: hidden; } html.intro-on:not(.intro-ready) body::after { content: ""; position: fixed; inset: 0; background: #000; z-index: 9998; }</style>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <script src="head.js?v=1"></script>
@@ -71,7 +71,7 @@
   <div class="panels">
     <figure class="panel">
       <div class="panel-pic">
-        <video class="clip" muted loop playsinline controls preload="none" width="1080" height="608" poster="media/hero-films-4.webp" aria-label="Shots from my Blender films: divers under a wreck, a coral reef, a thresher shark whipping its tail, a moray eel biting a fish, a megalodon, a giant squid's eye, two orcas"><source src="media/hero-films-4.mp4" type="video/mp4"></video>
+        <video class="clip" muted loop playsinline controls preload="none" width="1080" height="608" poster="media/hero-films-5.webp" aria-label="Shots from my Blender work: a sea turtle, a coral reef, a shipwreck, rooms inside the SS United States, a giant squid's eye and a thresher shark whipping its tail at a bait ball"><source src="media/hero-films-5.mp4" type="video/mp4"></video>
         <div class="clip-row"></div>
       </div>
       <figcaption>
@@ -80,9 +80,9 @@
       </figcaption>
     </figure>
     <figure class="panel">
-      <div class="panel-pic"><img src="media/hero-lion.webp" width="958" height="870" alt="A lion bust in wireframe, split down the middle: the dense original on the left, the lighter CurioMesh copy on the right"><span class="ba-tag">47,214 triangles</span><span class="ba-tag">11,802</span></div>
+      <div class="panel-pic"><img src="media/hero-chess.webp" width="930" height="755" alt="Chess pieces rebuilt by CurioMesh, wireframe shown: even rows of quads round the queen, king and pawns"><span class="ba-tag">76,920 triangles</span><span class="ba-tag">10,110 quads</span></div>
       <figcaption>
-        <div><h2 class="panel-name"><a href="#curiomesh">CurioMesh</a></h2><span>My free Blender add-on for heavy 3D models. Version 1.1 is out.</span></div>
+        <div><h2 class="panel-name"><a href="#curiomesh">CurioMesh</a></h2><span>My free Blender add-on. It rebuilds triangle meshes as quads.</span></div>
       </figcaption>
     </figure>
   </div>
@@ -137,21 +137,15 @@
   <p class="meta">Game Developer &amp; 3D Technical Artist · July 2026 to now · Godot 4 · GDScript · OpenXR · Blender · <span class="nb">AI-agent assisted</span></p>
 
   <figure class="stage flush">
-    <video class="clip" data-clips muted loop playsinline controls preload="none" width="1280" height="654" poster="media/sw-ssus-2.webp" aria-label="Shipwreck Discovery footage"><source src="media/sw-ssus-2.mp4" type="video/mp4"></video>
+    <video class="clip" data-clips muted loop playsinline controls preload="none" width="1280" height="654" poster="media/sw-ssus-3.webp" aria-label="Shipwreck Discovery footage"><source src="media/sw-ssus-3.mp4" type="video/mp4"></video>
     <div class="clip-row edge">
       <div class="tabs" role="group" aria-label="Choose a clip">
-        <button type="button" aria-pressed="true" data-src="media/sw-ssus-2" data-text="Inside the SS United States. I'm rebuilding her rooms in Blender for a new level: the wreck as it is now, with the lost fittings fading in as white ghosts.">SS United States</button>
+        <button type="button" aria-pressed="true" data-src="media/sw-ssus-3" data-text="Inside the SS United States. I'm rebuilding her rooms in Blender for a new level: the wreck as it is now, with the lost fittings fading in as white ghosts.">SS United States</button>
         <button type="button" aria-pressed="false" data-src="media/sw-critters-2" data-text="I built 37 species for the experimental branch, each placed by its real Gulf of Mexico habitat. One shader animates every limb in the field.">Seafloor critters</button>
       </div>
     </div>
     <figcaption class="edge"><span class="clip-text" aria-live="polite">Inside the SS United States. I'm rebuilding her rooms in Blender for a new level: the wreck as it is now, with the lost fittings fading in as white ghosts.</span></figcaption>
   </figure>
-
-  <img class="coral flush" src="media/sw-retopo.webp" srcset="media/sw-retopo-900.webp 900w, media/sw-retopo.webp 1800w" sizes="100vw" width="1800" height="1000" loading="lazy" alt="Elkhorn coral: the baked real-time result beside its retopologized wireframe">
-  <div class="coral-text">
-    <h3>Coral, retopologized for Quest</h3>
-    <p>I retopologize coral growth stages and large wreck assets, lay out UVs, bake PBR materials and deliver Godot-ready GLB files. Left: the baked elkhorn coral. Right: its new topology.</p>
-  </div>
 
   <div class="cols">
     <div><h3>Gameplay</h3><p>Coral growth, planting, placement and collision systems in Godot, with the wildlife balance tuned around them.</p></div>

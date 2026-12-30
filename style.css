@@ -168,9 +168,6 @@ html:not(.js) .ba-line svg { display: none; }
 .stage video { aspect-ratio: 21 / 9; max-height: 80svh; object-fit: cover; object-position: 50% 62%; }
 .stage figcaption { margin-top: .9rem; font-size: 1.0625rem; color: var(--fg-2); }
 .clip-text { display: block; max-width: 68ch; min-height: 2.9em; }
-.coral { width: 100%; aspect-ratio: 2; max-height: 78svh; object-fit: cover; object-position: 50% 100%; margin-top: var(--s5); }
-.coral-text { max-width: 41rem; margin-top: var(--s3); }
-.coral-text p { margin-top: .75rem; color: var(--fg-2); }
 .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: var(--s5); }
 .cols > div { border-top: 1px solid var(--rule); padding-top: 1rem; }
 .cols p { margin-top: .6rem; color: var(--fg-2); }
